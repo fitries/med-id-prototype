@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Record Check-up — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="assessment">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="doctor.html"><span class="brand-mark">✚</span> Med ID</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="doctor.html">Dashboard</a>
+        <a class="nav-link" href="doctor.html#search">Patient Search</a>
+        <a class="nav-link" href="summary.html">Medical History</a>
+        <a class="nav-link" href="referral.html">Referrals</a>
+      </nav>
+      <div class="nav-user">
+        <div class="nav-name js-doc-name"></div>
+        <div class="nav-clinic js-doc-clinic"></div>
+      </div>
+      <button class="btn btn-logout btn-sm" onclick="logoutDoctor()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page container" id="as-wrap">
+    <div class="card-header" style="margin-bottom:16px">
+      <div>
+        <h1 style="font-size:24px">Record Check-up</h1>
+        <p style="color:var(--muted);font-size:14px" id="as-patient"></p>
+      </div>
+      <a class="btn btn-outline" href="doctor.html">← Back to Dashboard</a>
+    </div>
+
+    <section class="card">
+      <fieldset class="form-section">
+        <legend>Visit details</legend>
+        <div class="form-grid">
+          <div class="field"><label for="as-date">Visit date &amp; time *</label><input id="as-date" type="datetime-local" /></div>
+          <div class="field"><label for="as-facility">Facility *</label><input id="as-facility" type="text" /></div>
+          <div class="field"><label for="as-doctor">Attending doctor *</label><input id="as-doctor" type="text" /></div>
+          <div class="field"><label for="as-type">Visit type *</label>
+            <select id="as-type"><option value="">Select…</option><option>Follow-up</option><option>Walk-in</option><option>Chronic disease review</option><option>Post-referral review</option><option>Acute illness</option></select>
+          </div>
+          <div class="field full"><label for="as-complaint">Chief complaint / reason for visit *</label><input id="as-complaint" type="text" placeholder="e.g. Routine follow-up for blood pressure and diabetes" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>Vital signs</legend>
+        <div class="form-grid">
+          <div class="field"><label for="as-bp">Blood pressure (mmHg) *</label><input id="as-bp" type="text" placeholder="e.g. 138/85" /></div>
+          <div class="field"><label for="as-hr">Heart rate (bpm)</label><input id="as-hr" type="number" /></div>
+          <div class="field"><label for="as-temp">Temperature (°C)</label><input id="as-temp" type="number" step="0.1" /></div>
+          <div class="field"><label for="as-rr">Respiratory rate (/min)</label><input id="as-rr" type="number" /></div>
+          <div class="field"><label for="as-spo2">Oxygen saturation (%)</label><input id="as-spo2" type="number" /></div>
+          <div class="field"><label for="as-weight">Weight (kg)</label><input id="as-weight" type="number" step="0.1" /></div>
+          <div class="field"><label for="as-height">Height (cm)</label><input id="as-height" type="number" /></div>
+          <div class="field"><label for="as-bmi">BMI (auto)</label><input id="as-bmi" type="text" readonly style="background:var(--surface)" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>Clinical assessment</legend>
+        <div class="form-grid">
+          <div class="field full"><label for="as-symptoms">Symptoms</label><textarea id="as-symptoms"></textarea></div>
+          <div class="field full"><label for="as-exam">Physical examination findings</label><textarea id="as-exam"></textarea></div>
+          <div class="field"><label for="as-testname">Test / investigation name</label><input id="as-testname" type="text" placeholder="e.g. HbA1c" /></div>
+          <div class="field"><label for="as-testresult">Test result</label><input id="as-testresult" type="text" placeholder="e.g. 7.2%" /></div>
+          <div class="field full"><label for="as-impression">Clinical impression / diagnosis *</label><input id="as-impression" type="text" /></div>
+          <div class="field"><label for="as-risk">Risk level *</label>
+            <select id="as-risk"><option value="">Select…</option><option>Low</option><option>Moderate</option><option>High</option></select>
+          </div>
+          <div class="field full"><label for="as-notes">Doctor's notes</label><textarea id="as-notes"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>Care plan</legend>
+        <div class="form-grid">
+          <div class="field"><label for="as-med">Medication name</label><input id="as-med" type="text" /></div>
+          <div class="field"><label for="as-dose">Dosage</label><input id="as-dose" type="text" placeholder="e.g. 10 mg" /></div>
+          <div class="field"><label for="as-freq">Frequency &amp; instructions</label><input id="as-freq" type="text" placeholder="e.g. Once every morning" /></div>
+          <div class="field"><label for="as-medstatus">Medication status</label>
+            <select id="as-medstatus"><option value="">Select…</option><option>Started</option><option>Continued</option><option>Changed</option><option>Stopped</option></select>
+          </div>
+          <div class="field full"><label for="as-followup">Follow-up action</label><input id="as-followup" type="text" placeholder="e.g. Repeat renal profile before next visit" /></div>
+          <div class="field"><label for="as-next">Next appointment date</label><input id="as-next" type="text" placeholder="e.g. 12 Sep 2026" /></div>
+          <div class="field"><label for="as-referral">Referral required</label>
+            <select id="as-referral"><option>No</option><option>Yes</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="quick-actions" style="justify-content:flex-end">
+        <a class="btn btn-outline" href="doctor.html">Cancel</a>
+        <button class="btn btn-primary" onclick="assessmentReview()">Review &amp; Save</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Login — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="patient-login">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">✚</span> Med ID</a>
+      <div class="nav-user"><div class="nav-clinic">Patient Access</div></div>
+    </div>
+  </header>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>Patient Login</h1>
+      <p class="login-sub">Log in with your Malaysian Identification Number (IC).</p>
+
+      <div class="field">
+        <label for="pat-ic">Identification Number</label>
+        <input id="pat-ic" type="text" inputmode="numeric" placeholder="010365110330" />
+        <div class="hint">Try: 010365110330 (Ahmad) · 440215135524 (Halimah) · 020118135678 (Nurul)</div>
+      </div>
+
+      <p id="pat-login-error" class="login-error"></p>
+
+      <button id="pat-request-btn" class="btn btn-teal btn-block" onclick="patientRequestTac()">Request TAC</button>
+
+      <div id="pat-tac-step" class="hidden">
+        <div class="tac-note">✅ TAC has been sent to your registered phone number.</div>
+        <div class="sms-box">
+          <div class="sms-from">SMS · MedID-Secure</div>
+          Your Med ID verification code is <strong id="pat-sms-code"></strong>. It expires in 5 minutes.
+        </div>
+        <div class="field">
+          <label for="pat-tac">Enter TAC</label>
+          <input id="pat-tac" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit TAC" />
+        </div>
+        <button class="btn btn-teal btn-block" onclick="patientVerifyTac()">Verify &amp; Login</button>
+      </div>
+
+      <a class="login-back" href="index.html">← Back to home</a>
+    </div>
+  </div>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

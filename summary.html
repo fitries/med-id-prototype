@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical History — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="history">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="doctor.html"><span class="brand-mark">✚</span> Med ID</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="doctor.html">Dashboard</a>
+        <a class="nav-link" href="doctor.html#search">Patient Search</a>
+        <a class="nav-link active" href="summary.html">Medical History</a>
+        <a class="nav-link" href="referral.html">Referrals</a>
+      </nav>
+      <div class="nav-user">
+        <div class="nav-name js-doc-name"></div>
+        <div class="nav-clinic js-doc-clinic"></div>
+      </div>
+      <button class="btn btn-logout btn-sm" onclick="logoutDoctor()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page container" id="hist-wrap">
+    <div class="card-header no-print" style="margin-bottom:16px">
+      <h1 style="font-size:24px" id="hist-title">Medical History</h1>
+      <div class="quick-actions">
+        <a class="btn btn-teal" href="assessment.html">＋ Record Check-up</a>
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3>Patient Details</h3>
+      <div class="info-grid" id="sum-info-grid"></div>
+    </section>
+
+    <section class="ai-card">
+      <span class="ai-tag"><span class="sparkle">✦</span> AI-Generated Clinical Overview</span>
+      <div id="sum-ai-body"></div>
+    </section>
+
+    <section class="card">
+      <h3>Full Medical History</h3>
+      <div class="table-wrap" style="margin-top:10px">
+        <table style="min-width:1000px">
+          <thead>
+            <tr><th>Visit Date</th><th>Facility</th><th>Doctor</th><th>Diagnosis / Impression</th><th>Medication &amp; Dosage</th><th>Assessment</th><th>Test Results</th><th>Next Appointment</th><th>Referral</th></tr>
+          </thead>
+          <tbody id="sum-history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

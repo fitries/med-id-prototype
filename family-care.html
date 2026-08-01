@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Care — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="family">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="patient.html"><span class="brand-mark">✚</span> Med ID</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="patient.html">Home</a>
+        <a class="nav-link" href="patient.html#summary">Health Summary</a>
+        <a class="nav-link" href="patient.html#digital-card">Medical Card</a>
+        <a class="nav-link active" href="family-care.html">Family Care</a>
+      </nav>
+      <div class="nav-user">
+        <div class="nav-name js-pat-name"></div>
+        <div class="nav-clinic">Patient Account</div>
+      </div>
+      <button class="btn btn-logout btn-sm" onclick="logoutPatient()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page container">
+    <h1 style="font-size:24px;margin-bottom:6px">Family Care</h1>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:18px">Help a loved one with their care — or manage who can help you. Every caregiver is verified by a doctor, sees only what has been approved, and access always has an expiry date.</p>
+
+    <div class="two-col">
+      <div>
+        <section class="card">
+          <h3>People you care for</h3>
+          <div id="fc-dependants"></div>
+        </section>
+
+        <section class="card hidden" id="fc-scoped-card">
+          <h3 id="fc-scoped-title"></h3>
+          <div id="fc-scoped" style="margin-top:10px"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <h3>Caregivers with access to you</h3>
+          <div id="fc-caring-for-me"></div>
+        </section>
+
+        <section class="card">
+          <h3>Request caregiver access</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Submit a request for someone to help with your care. A doctor will verify the relationship at your next clinic visit before any access is granted.</p>
+          <div class="form-grid">
+            <div class="field"><label for="fr-name">Caregiver name</label><input id="fr-name" type="text" /></div>
+            <div class="field"><label for="fr-ic">Caregiver IC</label><input id="fr-ic" type="text" /></div>
+            <div class="field"><label for="fr-rel">Relationship</label>
+              <select id="fr-rel"><option value="">Select…</option><option>Son</option><option>Daughter</option><option>Spouse</option><option>Parent / legal guardian</option><option>Sibling</option><option>Other family</option></select>
+            </div>
+            <div class="field"><label for="fr-contact">Contact number</label><input id="fr-contact" type="text" /></div>
+            <div class="field full"><label for="fr-reason">Reason for access</label><textarea id="fr-reason"></textarea></div>
+            <div class="field full"><label for="fr-dep">Confirm this request is for your own record</label>
+              <select id="fr-dep"><option value="">Select…</option><option>Yes — grant access to my record</option></select>
+            </div>
+          </div>
+          <h4 style="font-size:13px;margin:12px 0 8px">Permissions to request</h4>
+          <div class="check-list">
+            <label><input type="checkbox" class="fr-perm" value="View upcoming appointments" checked> View upcoming appointments</label>
+            <label><input type="checkbox" class="fr-perm" value="View current medications and instructions"> View current medications and instructions</label>
+            <label><input type="checkbox" class="fr-perm" value="View allergies and emergency information"> View allergies and emergency information</label>
+            <label><input type="checkbox" class="fr-perm" value="Receive medication or appointment reminders"> Receive medication or appointment reminders</label>
+            <label><input type="checkbox" class="fr-perm" value="View patient-friendly health summaries"> View patient-friendly health summaries</label>
+            <label><input type="checkbox" class="fr-perm" value="View referral status"> View referral status</label>
+            <label><input type="checkbox" class="fr-perm" value="Assist with appointment management"> Assist with appointment management</label>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:10px 0 14px">Full medical history, doctor notes, sensitive records, and insurance details are never shared with caregivers, and caregivers can never edit clinical records.</p>
+          <button class="btn btn-primary btn-block" onclick="requestFamilyAccess()">Submit for doctor verification</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

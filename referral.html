@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referrals — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="referrals">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="doctor.html"><span class="brand-mark">✚</span> Med ID</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="doctor.html">Dashboard</a>
+        <a class="nav-link" href="doctor.html#search">Patient Search</a>
+        <a class="nav-link" href="summary.html">Medical History</a>
+        <a class="nav-link active" href="referral.html">Referrals</a>
+      </nav>
+      <div class="nav-user">
+        <div class="nav-name js-doc-name"></div>
+        <div class="nav-clinic js-doc-clinic"></div>
+      </div>
+      <button class="btn btn-logout btn-sm" onclick="logoutDoctor()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page container">
+    <h1 style="font-size:24px;margin-bottom:16px">Specialist Referrals</h1>
+
+    <section class="card" id="rf-form-card">
+      <h3>Refer to Specialist</h3>
+      <fieldset class="form-section" style="margin-top:12px">
+        <legend>Referring facility &amp; doctor</legend>
+        <div class="form-grid">
+          <div class="field"><label for="rf-facilitytype">Facility type</label>
+            <select id="rf-facilitytype"><option>Government Clinic</option><option>Government Hospital</option></select>
+          </div>
+          <div class="field"><label for="rf-from">Referring clinic/hospital</label><input id="rf-from" type="text" /></div>
+          <div class="field"><label for="rf-doctor">Referring doctor</label><input id="rf-doctor" type="text" /></div>
+          <div class="field"><label for="rf-mmc">Doctor MMC ID</label><input id="rf-mmc" type="text" /></div>
+          <div class="field"><label for="rf-date">Referral date</label><input id="rf-date" type="text" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>Receiving specialist centre</legend>
+        <div class="form-grid">
+          <div class="field"><label for="rf-centre">Specialist centre/hospital</label>
+            <select id="rf-centre" onchange="fillDepartments()"></select>
+          </div>
+          <div class="field"><label for="rf-dept">Department / specialist clinic</label><select id="rf-dept"></select></div>
+          <div class="field"><label for="rf-apptdate">Appointment date *</label><input id="rf-apptdate" type="text" placeholder="e.g. 12 Sep 2026" /></div>
+          <div class="field"><label for="rf-appttime">Appointment time *</label><input id="rf-appttime" type="text" placeholder="e.g. 9:00 AM" /></div>
+          <div class="field"><label for="rf-priority">Priority</label>
+            <select id="rf-priority"><option>Routine</option><option>Urgent</option><option>Emergency</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>Patient &amp; clinical information</legend>
+        <div class="form-grid">
+          <div class="field"><label for="rf-pname">Patient name</label><input id="rf-pname" type="text" readonly style="background:var(--surface)" /></div>
+          <div class="field"><label for="rf-pic">IC number</label><input id="rf-pic" type="text" readonly style="background:var(--surface)" /></div>
+          <div class="field"><label for="rf-pmedid">Medical ID</label><input id="rf-pmedid" type="text" readonly style="background:var(--surface)" /></div>
+          <div class="field full"><label for="rf-reason">Reason for referral (short clinical statement) *</label><textarea id="rf-reason"></textarea></div>
+          <div class="field full"><label for="rf-diagnosis">Relevant diagnosis *</label><input id="rf-diagnosis" type="text" /></div>
+          <div class="field full"><label for="rf-history">Important history</label><textarea id="rf-history"></textarea></div>
+          <div class="field full"><label for="rf-medication">Current medication</label><input id="rf-medication" type="text" /></div>
+          <div class="field"><label for="rf-allergies">Allergies</label><input id="rf-allergies" type="text" /></div>
+          <div class="field full"><label for="rf-results">Relevant assessment &amp; investigation results</label><textarea id="rf-results"></textarea></div>
+          <div class="field full"><label for="rf-notes">Additional notes</label><textarea id="rf-notes"></textarea></div>
+        </div>
+      </fieldset>
+
+      <div class="quick-actions" style="justify-content:flex-end">
+        <button class="btn btn-primary" onclick="referralPreview()">Preview Referral</button>
+      </div>
+    </section>
+
+    <section class="card" id="referral-list-card">
+      <h3>Referral List</h3>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>Referral ID</th><th>Patient</th><th>Specialist Centre</th><th>Appointment</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="referral-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="letter" id="letter"></div>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insurance Card — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="insurance">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">✚</span> Med ID</a>
+      <div class="nav-user"><div class="nav-clinic">Digital Insurance Card</div></div>
+    </div>
+  </header>
+
+  <main class="page container" style="max-width:640px">
+    <section class="card" style="text-align:center">
+      <span class="section-label">Present at Registration Counter</span>
+      <h2 style="margin-bottom:16px">Digital Insurance Card</h2>
+
+      <div class="id-card insurance-card" style="margin:0 auto 18px;text-align:left">
+        <div class="id-card-top">
+          <div>
+            <div class="id-card-brand" id="ins-provider"></div>
+            <div class="id-card-type" id="ins-plan"></div>
+          </div>
+          <div class="id-chip"></div>
+        </div>
+        <div>
+          <div class="id-card-name" id="ins-name"></div>
+          <div class="id-card-id" id="ins-member"></div>
+        </div>
+        <div class="id-card-grid">
+          <div><div class="k">Policy Number</div><div class="v" id="ins-policy"></div></div>
+          <div><div class="k">Coverage</div><div class="v" id="ins-status"></div></div>
+          <div><div class="k">Valid Until</div><div class="v" id="ins-expiry"></div></div>
+        </div>
+      </div>
+
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:18px" id="ins-ic-line"></p>
+
+      <div class="quick-actions" style="justify-content:center">
+        <button class="btn btn-teal" onclick="actionToast('Coverage verified — Active.')">✅ Verify Coverage</button>
+        <a class="btn btn-outline" href="patient.html">← Back to My Health</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

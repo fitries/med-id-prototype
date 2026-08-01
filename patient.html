@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Health — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="patient">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="patient.html"><span class="brand-mark">✚</span> Med ID</a>
+      <nav class="nav-links">
+        <a class="nav-link active" href="patient.html">Home</a>
+        <a class="nav-link" href="patient.html#summary">Health Summary</a>
+        <a class="nav-link" href="patient.html#digital-card">Medical Card</a>
+        <a class="nav-link" href="family-care.html">Family Care</a>
+      </nav>
+      <div class="nav-user">
+        <div class="nav-name js-pat-name"></div>
+        <div class="nav-clinic">Patient Account</div>
+      </div>
+      <button class="btn btn-logout btn-sm" onclick="logoutPatient()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page container">
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Welcome back, <span id="welcome-name"></span> 👋</h2>
+        <a class="btn btn-primary" href="#digital-card">View Digital Card</a>
+      </div>
+      <div class="info-grid" id="top-info"></div>
+    </section>
+
+    <div class="two-col">
+      <div>
+        <section class="ai-card" id="summary">
+          <span class="ai-tag"><span class="sparkle">✦</span> AI-generated · In plain language</span>
+          <h2>Your Health Summary</h2>
+          <div id="pat-summary-body"></div>
+          <div class="safety-note">This summary is generated from your visit records. Please speak to your doctor if anything is unclear.</div>
+        </section>
+
+        <section class="ai-card">
+          <span class="ai-tag"><span class="sparkle">✦</span> AI Preventive Care</span>
+          <h3 style="margin-top:6px">Ideas to discuss with your doctor</h3>
+          <div id="prev-patient" style="margin-top:8px"></div>
+        </section>
+
+        <section class="card">
+          <h3>Your Medications</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Medication</th><th>Purpose</th><th>Dosage</th><th>Instructions</th></tr></thead>
+              <tbody id="med-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Medical Timeline</h3>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <h3>Notifications</h3>
+          <div id="pat-notifs"></div>
+        </section>
+
+        <section class="card" id="digital-card">
+          <span class="section-label">Digital Medical Card</span>
+          <div class="id-card">
+            <div class="id-card-top">
+              <div>
+                <div class="id-card-brand">✚ Med ID</div>
+                <div class="id-card-type">Digital Medical Card · Malaysia</div>
+              </div>
+              <div class="id-chip"></div>
+            </div>
+            <div>
+              <div class="id-card-name" id="card-name"></div>
+              <div class="id-card-id" id="card-medid"></div>
+            </div>
+            <div class="id-card-grid">
+              <div><div class="k">IC Number</div><div class="v" id="card-ic"></div></div>
+              <div><div class="k">Blood Type</div><div class="v" id="card-blood"></div></div>
+              <div><div class="k">Insurance</div><div class="v" id="card-insurance-status"></div></div>
+              <div style="grid-column: 1 / -1;"><div class="k">Emergency Contact</div><div class="v" id="card-emergency"></div></div>
+              <div style="grid-column: 1 / -1;"><div class="k">Network</div><div class="v" id="card-network"></div></div>
+            </div>
+          </div>
+          <div class="quick-actions" style="margin-top:14px">
+            <button class="btn btn-outline" onclick="actionToast('Card saved to your device.')">Download Card</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <span class="section-label">Insurance Card</span>
+          <div class="info-grid" style="margin-bottom:14px">
+            <div class="info-item"><div class="info-label">Provider</div><div class="info-value" id="ins-provider"></div></div>
+            <div class="info-item"><div class="info-label">Policy Number</div><div class="info-value" id="ins-policy"></div></div>
+            <div class="info-item"><div class="info-label">Coverage Status</div><div class="info-value" id="ins-status"></div></div>
+            <div class="info-item"><div class="info-label">Member ID</div><div class="info-value" id="ins-member"></div></div>
+            <div class="info-item"><div class="info-label">Expiry Date</div><div class="info-value" id="ins-expiry"></div></div>
+          </div>
+          <a class="btn btn-teal btn-block" href="insurance.html">Present Insurance Card</a>
+        </section>
+
+        <section class="card">
+          <h3>Specialist Referrals</h3>
+          <div id="pat-referrals"></div>
+        </section>
+
+        <section class="card">
+          <h3>Upcoming Appointment</h3>
+          <div class="appt-box">
+            <div class="appt-date"><div class="d" id="appt-d"></div><div class="m" id="appt-m"></div></div>
+            <div id="appt-details"></div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn btn-outline btn-block" onclick="actionToast('Appointment added to your calendar.')">📅 Add to Calendar</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor — Med ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="doctor">
+
+  <!-- ============ LOGIN ============ -->
+  <div id="doctor-login-view">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">✚</span> Med ID</a>
+        <div class="nav-user"><div class="nav-clinic">Doctor Access</div></div>
+      </div>
+    </header>
+
+    <div class="login-wrap">
+      <div class="login-card">
+        <h1>Doctor Login</h1>
+        <p class="login-sub">Sign in with your MMC ID and password. A verification code will be sent to your registered phone.</p>
+
+        <div id="doc-cred-step">
+          <div class="field">
+            <label for="doc-mmc">MMC ID (Malaysian Medical Council)</label>
+            <input id="doc-mmc" type="text" placeholder="MMC123456" autocomplete="username" />
+            <div class="hint">Try: MMC123456 (Klinik Kesihatan Petra Jaya) or MMC654321 (Normah Medical Specialist Centre)</div>
+          </div>
+          <div class="field">
+            <label for="doc-password">Password</label>
+            <input id="doc-password" type="password" placeholder="Password" autocomplete="current-password" />
+            <div class="hint">Try: MedID@2026</div>
+          </div>
+          <p id="doc-login-error" class="login-error"></p>
+          <button class="btn btn-primary btn-block" onclick="doctorCheckCredentials()">Continue</button>
+        </div>
+
+        <div id="doc-2fa-step" class="hidden">
+          <p style="font-size:14px;margin-bottom:14px">Two-factor authentication is required. Your registered phone: <strong id="doc-masked-phone"></strong></p>
+          <p id="doc-login-error2" class="login-error"></p>
+          <button class="btn btn-outline btn-block" style="margin-bottom:14px" onclick="doctorSend2FA()">Send 2FA Code</button>
+          <div id="doc-sms" class="sms-box hidden">
+            <div class="sms-from">SMS · MedID-Secure</div>
+            Your Med ID verification code is <strong id="doc-sms-code"></strong>. It expires in 5 minutes.
+          </div>
+          <div id="doc-verify-block" class="hidden">
+            <div class="field">
+              <label for="doc-code">6-digit verification code</label>
+              <input id="doc-code" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
+            </div>
+            <button class="btn btn-primary btn-block" onclick="doctorVerify2FA()">Verify &amp; Login</button>
+          </div>
+        </div>
+
+        <a class="login-back" href="index.html">← Back to home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div id="doctor-dashboard-view" class="hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="brand" href="doctor.html"><span class="brand-mark">✚</span> Med ID</a>
+        <nav class="nav-links">
+          <a class="nav-link active" href="doctor.html">Dashboard</a>
+          <a class="nav-link" href="doctor.html#search">Patient Search</a>
+          <a class="nav-link" href="summary.html">Medical History</a>
+          <a class="nav-link" href="referral.html">Referrals</a>
+        </nav>
+        <div class="nav-user">
+          <div class="nav-name js-doc-name"></div>
+          <div class="nav-clinic js-doc-clinic"></div>
+        </div>
+        <button class="btn btn-logout btn-sm" onclick="logoutDoctor()">Log Out</button>
+      </div>
+    </header>
+
+    <main class="page container">
+
+      <!-- Patient search -->
+      <section class="card" id="search">
+        <h3>Patient Search</h3>
+        <div class="nav-search" style="max-width:none">
+          <select id="search-type" aria-label="Search patient by">
+            <option value="ic">Identification Number (IC)</option>
+            <option value="medid">Medical ID</option>
+          </select>
+          <input id="search-input" type="text" placeholder="e.g. 010365110330 or MEDID-2026-004512" />
+          <button class="btn btn-primary" onclick="doctorSearch()">Search</button>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <span style="font-size:12.5px;color:var(--muted)">Recent patients:</span>
+          <button class="btn btn-outline btn-sm" onclick="selectPatient('010365110330')">Ahmad bin Abdullah</button>
+          <button class="btn btn-outline btn-sm" onclick="selectPatient('440215135524')">Halimah binti Osman</button>
+          <button class="btn btn-outline btn-sm" onclick="selectPatient('020118135678')">Nurul Aisyah binti Rahim</button>
+        </div>
+      </section>
+
+      <!-- Empty state -->
+      <div id="dash-empty">
+        <section class="card">
+          <div class="empty-state">
+            <span class="es-icon">🩺</span>
+            <h3>No patient selected</h3>
+            <p>Search by IC number or Medical ID above to open a patient record.</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-header"><h3>Caregiver Verification</h3></div>
+          <div id="cg-queue-empty"></div>
+        </section>
+      </div>
+
+      <!-- Selected patient -->
+      <div id="dash-main" class="hidden">
+
+        <section class="card" id="patient-info-card">
+          <div class="card-header">
+            <h2>Patient Information</h2>
+            <div class="quick-actions">
+              <a class="btn btn-teal btn-sm" href="assessment.html">＋ Record Check-up</a>
+              <a class="btn btn-outline btn-sm" href="referral.html">Refer to Specialist</a>
+            </div>
+          </div>
+          <div class="info-grid" id="patient-info-grid"></div>
+          <div style="margin-top:16px">
+            <div class="section-label">Important Alerts</div>
+            <div class="badges" id="alert-badges"></div>
+          </div>
+          <div style="margin-top:14px; font-size:14px">
+            <span class="section-label" style="display:block">Upcoming Appointment</span>
+            <span id="appt-line"></span>
+          </div>
+        </section>
+
+        <section class="ai-card">
+          <div class="card-header">
+            <span class="ai-tag"><span class="sparkle">✦</span> AI-Generated Clinical Overview</span>
+            <button class="btn btn-primary" onclick="generateOverview()">✦ Generate AI Summary</button>
+          </div>
+          <div id="ai-overview-body"></div>
+        </section>
+
+        <section class="ai-card">
+          <span class="ai-tag"><span class="sparkle">✦</span> AI Preventive Care</span>
+          <div id="prev-doctor" style="margin-top:8px"></div>
+          <div class="safety-note">Preventive-care suggestions are generated from recorded patterns and require professional review.</div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h3>Caregiver Verification</h3></div>
+          <div id="cg-queue"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="mockData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
